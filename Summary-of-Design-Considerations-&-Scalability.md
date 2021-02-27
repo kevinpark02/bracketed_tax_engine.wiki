@@ -57,14 +57,28 @@ end
 * Here is the code snippet that calculates how much tax a client has to pay:
 ```js
 taxCalc(brackets, lowerBracket, income) {
-        // this is a comment
+        // brackets = [ {id: 1, boundary: 10000, rate: 0 }, 
+        //              {id: 2, boundary: 20000, rate: 10},
+        //              {id: 3, boundary: 50000, rate: 20}
+                      ]
+        // lowerBracket = [{id: 1, lower_boundary: 50000, lower_rate: 30}]
+        // income = 60000
+
         let tax = 0;
         let incomeTrack = income;
+
+        // If a client has been created, but there are no brackets to calculate tax, the code returns $0 and an error message
 
         if (brackets.length === 0) {
             return tax;
         }
-    
+
+        // Iterate through the brackets array
+        // In this logic, we take the incomeTrack and see if there is enough for to reach the next higher tax bracket.
+        // If it is able to reach, the difference between one bracket to another is taxed at a rate specified.
+        // If there is not enough in the incomeTrack to reach the next tax bracket, the rest of incomeTrack is taxed at a specified rate, 
+           and is returned. Therefore, the for loop may end, without going through the entire array.
+
         for(let i = 0; i < brackets.length; i++){
             if (i === 0) {
                 if (incomeTrack - brackets[i].boundary >= 0) {
@@ -87,6 +101,10 @@ taxCalc(brackets, lowerBracket, income) {
             }
         }
 
+        // After going through the brackets array, if the incomeTrack has not reached 0, then tax the rest of the amount
+        // at the rate specified in the lowerBracket, and return the updated tax amount. 
+        // If the incomeTrack is already at 0, just return the tax amount calculated. 
+
         if (incomeTrack > 0) {
             tax += incomeTrack * (lowerBracket[0].lower_rate / 100)
             incomeTrack -= incomeTrack
@@ -96,3 +114,8 @@ taxCalc(brackets, lowerBracket, income) {
         }
     }
 ```
+## Scalability
+* Even with 1 billion clients and 50 brackets to manage, this application can still be used.
+* You may have noticed, but each bracket object has a key of its boundary:
+  * Here is a bracket slice of sate in the frontend:
+
