@@ -1,16 +1,20 @@
 * `/`
   * `splash`
 * `/login`
-  * `SessionForm`
+  * `LoginForm`
 * `/signup`
   * `SignupForm`
-* `/feed`
-  * `BoardIndex`
-    * `BoardIndexItem`
-* `/board/:id`
-  * `ListIndex`
-    * `ListIndexItem`
-      * `CardIndex`
-        * `CardIndexItem`
-          * `CommentIndex`
-            * `CommentIndexItem`
+* `/dashboard`
+  * `Dashboard`
+* `/new_client`
+  * `CreateClientForm`
+* `/client_info`
+  * `ClientIndex`
+    * `ClientIndexItem`
+* `/tax_bracket`
+  * `BracketIndex`
+    * `BracketIndexItem`
+    * `BracketCreateForm`
+  * `LowerBracketIndex`
+    * `LowerBracketIndexItem`
+    * `LowerBracketCreateForm`
