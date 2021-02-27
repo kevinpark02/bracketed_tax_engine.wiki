@@ -1,0 +1,16 @@
+* `/`
+  * `splash`
+* `/login`
+  * `SessionForm`
+* `/signup`
+  * `SignupForm`
+* `/feed`
+  * `BoardIndex`
+    * `BoardIndexItem`
+* `/board/:id`
+  * `ListIndex`
+    * `ListIndexItem`
+      * `CardIndex`
+        * `CardIndexItem`
+          * `CommentIndex`
+            * `CommentIndexItem`
