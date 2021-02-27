@@ -116,8 +116,9 @@ taxCalc(brackets, lowerBracket, income) {
 ```
 ## Scalability
 * Even with 1 billion clients and 50 brackets to manage, this application can still be used.
-* You may have noticed, but each bracket object has a key of its boundary value, rather than its id. This ensures the tax brackets to be populated in an ascending order, 
-  * Here is a bracket slice of sate in the frontend:
+* Each bracket object has a key of its boundary value, rather than its id. This ensures the tax brackets to be populated in an ascending order, and the frontend logic described above will work. Even if a user creates a tax bracket with the boundary that is between two existing brackets, it does not pose a problem to the existing logic.
+
+* Here is a bracket slice of sate in the frontend:
 
 ```js
         brackets: {
@@ -140,3 +141,4 @@ taxCalc(brackets, lowerBracket, income) {
                 accountantId: 1
             },
 ```
+* The run time for calculating tax is O(n), n being the number of tax brackets in the system.
