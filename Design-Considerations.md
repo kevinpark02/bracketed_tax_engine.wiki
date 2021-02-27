@@ -49,7 +49,50 @@ end
   * all of user's clients
   * all of user's tax brackets
 * Let's use these following rules to go through an example
-  * The portion of the income that is less than $10k is untaxed
-  * The portion of the income that is less than $20k is taxed at 10%
-  * The portion of the income that is less than $50k is taxed at 20%
-  * Any portion of the income that is above $50k is taxed at 30%
+  * Rules:
+    * The portion of the income that is less than $10k is untaxed
+    * The portion of the income that is less than $20k is taxed at 10%
+    * The portion of the income that is less than $50k is taxed at 20%
+    * Any portion of the income that is above $50k is taxed at 30%
+  * Income: $60,000
+* Here is the code snippet that calculates how much tax a client has to pay:
+```js
+taxCalc(brackets, lowerBracket, income) {
+        let tax = 0;
+        let incomeTrack = income;
+
+        if (brackets.length === 0) {
+            return tax;
+        }
+    
+        for(let i = 0; i < brackets.length; i++){
+            if (i === 0) {
+                if (incomeTrack - brackets[i].boundary >= 0) {
+                    tax += brackets[i].boundary * (brackets[i].rate / 100)
+                    incomeTrack -= brackets[i].boundary
+                } else {
+                    tax += incomeTrack * (brackets[i].rate / 100)
+                    incomeTrack -= incomeTrack
+                    return tax
+                }
+            } else {
+                if (incomeTrack >= brackets[i].boundary - brackets[i-1].boundary) {
+                    tax += (brackets[i].boundary - brackets[i-1].boundary) * (brackets[i].rate / 100)
+                    incomeTrack -= (brackets[i].boundary - brackets[i-1].boundary)
+                } else {
+                    tax += incomeTrack * (brackets[i].rate / 100)
+                    incomeTrack -= incomeTrack
+                    return tax
+                }
+            }
+        }
+
+        if (incomeTrack > 0) {
+            tax += incomeTrack * (lowerBracket[0].lower_rate / 100)
+            incomeTrack -= incomeTrack
+            return tax
+        } else {
+            return tax
+        }
+    }
+```
