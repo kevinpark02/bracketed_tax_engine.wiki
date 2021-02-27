@@ -1,4 +1,3 @@
-## Summary of Design Considerations & Scalability
 ### User & Client Association & Functions
 * A user has many clients, and a client belongs to a user (accountant)
 * A user has the ability to create, update, and delete clients, and it allows the user to manage his clients easily
@@ -58,6 +57,7 @@ end
 * Here is the code snippet that calculates how much tax a client has to pay:
 ```js
 taxCalc(brackets, lowerBracket, income) {
+        // this is a comment
         let tax = 0;
         let incomeTrack = income;
 
